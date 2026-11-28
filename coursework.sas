@@ -71,8 +71,8 @@ VAR rate X1-X13;
 RUN;
 PROC REG DATA=prescription; /* obatining the best final regression models from each of the Variable Selection methods */
 MODEL rate = X1-X13/SELECTION = FORWARD SLENTRY = 0.05;
-MODEL rate = X1-X13/SELECTION = BACKWARD SLENTRY = 0.05;
-MODEL rate = X1-X13/SELECTION = STEPWISE SLENTRY = 0.05;
+MODEL rate = X1-X13/SELECTION = BACKWARD SLSTAY = 0.05;
+MODEL rate = X1-X13/SELECTION = STEPWISE SLENTRY = 0.05 SLSTAY = 0.05;
 RUN;
 
 
